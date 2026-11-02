@@ -4,19 +4,19 @@ Pawn Portability lets you save a pawn from one game as an XML file. Another game
 
 This page has three parts:
 
-1. [Export a pawn and send it in](#1-export-a-pawn-and-send-it-in) (for viewers)
-2. [Load submitted pawns into a series](#2-load-submitted-pawns-into-a-series) (for the streamer)
-3. [Reference](#3-reference) (settings, file format, rules and known limits)
+1. [Export a pawn and send it in](#export-a-pawn-and-send-it-in) (for viewers)
+2. [Load submitted pawns into a series](#load-submitted-pawns-into-a-series) (for the streamer)
+3. [Reference](#reference) (settings, file format and rules)
 
 The information on this page is for RimWorld 1.7.
 
 ---
 
-## 1. Export a pawn and send it in
+## Export a pawn and send it in
 
 ### Requirements
 
-- RimWorld with the MrSamuelStreamer Flavour Pack active.
+- RimWorld with **MSS Tweaks and Fun** active.
 - The pawn must be a colonist that you control, or a prisoner of your colony. You cannot export animals.
 
 ### Procedure
@@ -62,7 +62,7 @@ Send the `.xml` file. Tell the streamer which mods are in the **Required Mods** 
 
 ---
 
-## 2. Load submitted pawns into a series
+## Load submitted pawns into a series
 
 You do not need to change the mod. The game loads submitted files from the `ExportedPawns` folder.
 
@@ -75,8 +75,8 @@ You do not need to change the mod. The game loads submitted files from the `Expo
 3. Make sure that **Load user-exported pawn templates for use in events** is on. It is on by default.
 4. Click **Reload user templates**. Read the message: "Reloaded user templates: N loaded." Restarting the game does the same thing.
 5. Turn on one or both ways for the pawns to appear. **Both are off by default.** If both are off, the loaded pawns never appear.
-   - **Enable template character wanderer joins**: a loaded pawn can arrive as a wanderer and join the colony ("A familiar face" letter). Use **Template wanderer frequency** to make it more or less frequent (x0.1 to x5).
-   - **Template characters can appear in raids, caravans and other non-player groups**: each pawn that the game makes for another faction has a chance to be a loaded pawn instead. Set the chance with **Chance per generated pawn** (default 2%).
+   - **Enable template character wanderer joins (named characters may wander into your colony)**: a loaded pawn can arrive as a wanderer and join the colony ("A familiar face" letter). Use **Template wanderer frequency** to make it more or less frequent (x0.1 to x5).
+   - **Template characters can appear in raids, caravans and other non-player groups**: the game can use a loaded pawn in place of a pawn it makes for another faction. Set the chance with **Chance per generated pawn** (default 2%).
 6. Optional: to stop a pawn from appearing, select it in **Excluded templates (never appear randomly)**.
 
 ### What happens in the game
@@ -109,26 +109,28 @@ Common causes:
 
 ---
 
-## 3. Reference
+## Reference
 
 ### Settings
 
 All settings are in **Options > Mod Settings > MSS Tweaks and Fun > Pawn Portability**.
 
-| Setting | Default | Effect |
-|---|---|---|
-| Show Export Pawn gizmo on colonists | Off | Shows the **Export Pawn** button on colonists and prisoners. |
-| Enable Pawn Export/Import Debug Logging | Off | Writes detailed export, load and spawn messages to the log. |
-| Enable template character wanderer joins | Off | Lets loaded templates arrive as wanderers who join the colony. |
-| Template wanderer frequency | x1.0 | Multiplies the chance of the wanderer event (x0.1 to x5). Shown only when wanderer joins are on. |
-| Template characters can appear in raids, caravans and other non-player groups | Off | Lets the game use a template for pawns of other factions. |
-| Chance per generated pawn | 2% | Chance that one generated pawn becomes a template (0% to 100%). |
-| Templates used this game / Reset used templates for this game | — | Shows which templates have appeared in this game, and clears the list. Shown only in a game. |
-| Colour template character names | Off | Colours the names of template pawns. |
-| Name colour | green | A colour name or a `#hex` value. The tab shows a preview. |
-| Also colour hostile template characters | Off | Also colours enemy template pawns. When off, enemies keep the red name. |
-| Excluded templates (never appear randomly) | None | Selected templates never appear from the wanderer event or in other factions' groups. |
-| Load user-exported pawn templates for use in events | On | Loads files from `ExportedPawns` at start-up. Shows the folder path, the number loaded, and the **Reload user templates** button. |
+| Setting | Effect |
+|---|---|
+| **Show Export Pawn gizmo on colonists** | Shows the **Export Pawn** button on colonists and prisoners. |
+| **Enable Pawn Export/Import Debug Logging** | Writes detailed export, load and spawn messages to the log. |
+| **Enable template character wanderer joins (named characters may wander into your colony)** | Lets loaded templates arrive as wanderers who join the colony. |
+| **Template wanderer frequency** | Multiplies the chance of the wanderer event. Shown only when wanderer joins are on. |
+| **Template characters can appear in raids, caravans and other non-player groups** | Lets the game use a template for pawns of other factions. |
+| **Chance per generated pawn** | Chance that one generated pawn becomes a template. |
+| **Templates used this game** / **Reset used templates for this game** | Shows which templates have appeared in this game, and clears the list. Shown only in a game. |
+| **Colour template character names** | Colours the names of template pawns. |
+| **Name colour (name such as green, or #hex)** | A colour name or a `#hex` value. The tab shows a preview. |
+| **Also colour hostile template characters (off keeps the vanilla red enemy name)** | Also colours enemy template pawns. When off, enemies keep the red name. |
+| **Excluded templates (never appear randomly)** | Selected templates never appear from the wanderer event or in other factions' groups. |
+| **Load user-exported pawn templates for use in events** | Loads files from `ExportedPawns` at start-up. Shows the folder path, the number loaded, and the **Reload user templates** button. |
+
+For defaults and ranges, see [Mod Settings](Mod-Settings#pawn-portability).
 
 ### When files load
 
@@ -189,7 +191,14 @@ The game makes a normal new pawn, then replaces parts of it with the data in the
 - Only the skills in the template change. Other skills keep their generated values.
 - Abilities are added to the abilities that the pawn already has.
 
-### Known limits
+## Related pages
+
+- [Interface and Controls](Interface-and-Controls#label-icons): the map label icon for template pawns.
+- [Raids and Factions](Raids-and-Factions#familiar-faces): how the game reuses known pawns in raids.
+- [Viewer Structures](Viewer-Structures): the other thing that viewers can send in.
+- [Developer Guide](Developer-Guide): the repository and its guides.
+
+## Known limits
 
 - The **Export Pawn** button and its window are in English only.
 - Inventory, item colours, memories, ideology, royal titles and work priorities are not exported.
