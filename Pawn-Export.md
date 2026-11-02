@@ -83,9 +83,12 @@ You do not need to change the mod. The game loads submitted files from the `Expo
 
 - Each template appears **one time per game**. The settings tab shows "Templates used this game". Click **Reset used templates for this game** to allow them to appear again.
 - A template does not appear if a pawn with the same first and last name is alive in the game.
-- Template pawns get a hidden marker. Because of this marker, you can colour their names (see [Settings](#settings)). You can also show a map label icon for them: turn on **User-submitted template character** in the mod's map label icon settings.
+- Template pawns get a hidden marker. Because of this marker, you can colour their names (see [Settings](#settings)). You can also show a map label icon for them: turn on **User-submitted template character** in **Mod Settings > MSS Tweaks and Fun > Label Icons**.
+- Templates only replace pawns that have a human body. Humanlike races with a different body, for example sapient animals from Big and Small, are never replaced. A faction made only of these races never brings a template.
 - The Hire Mercenaries event uses only the characters that come with the mod. It does not use submitted pawns.
 - There is no menu option to spawn one specific submitted pawn by hand.
+
+> **Tip:** Most templates arrive as raiders, and each one appears only once per game. A template raider can die before anyone sees its name. To check whether templates appeared, read "Templates used this game" in the settings tab. To make them easy to see, turn on **Colour template character names** and the **User-submitted template character** label icon.
 
 ### If a pawn does not load
 
@@ -102,6 +105,7 @@ Common causes:
 | The `defName` is the same as a character that comes with the mod | The game skips the file. The mod character is used. |
 | Two files have the same `defName` | The game loads only the first file. |
 | The file is broken XML | The game skips the file and writes an error. |
+| The file contains two exports pasted together | The game skips the file. The error is "Unexpected XML declaration". Split it into two files, each with one `<?xml ...?>` line at the top. |
 
 ---
 
